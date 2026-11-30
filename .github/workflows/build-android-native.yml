@@ -47,7 +47,12 @@ jobs:
             -DGGML_LLAMAFILE=OFF \
             -DLLAMA_BUILD_TESTS=OFF \
             -DLLAMA_BUILD_EXAMPLES=OFF \
-            -DLLAMA_BUILD_SERVER=OFF
+            -DLLAMA_BUILD_SERVER=OFF \
+            -DLLAMA_BUILD_APP=OFF \
+            -DLLAMA_BUILD_TOOLS=OFF \
+            -DLLAMA_BUILD_COMMON=OFF \
+            -DLLAMA_BUILD_MTMD=OFF \
+            -DLLAMA_TOOLS_INSTALL=OFF
 
       - name: Build
         run: cmake --build build-android --config Release --parallel 2
