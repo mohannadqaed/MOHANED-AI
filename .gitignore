@@ -1,0 +1,12 @@
+*.apk
+*.aab
+*.so
+*.o
+*.a
+*.class
+/build/
+/obj/
+/bin/
+.gradle/
+.idea/
+local.properties
