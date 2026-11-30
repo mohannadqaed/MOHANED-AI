@@ -14,24 +14,27 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Android
-        uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
         with:
-          ndk-version: 27.2.12479018
+          packages: platform-tools
 
-      - name: Install CMake
-        run: sdkmanager "cmake;3.22.1"
+      - name: Install Android NDK and CMake
+        run: |
+          sdkmanager "ndk;27.2.12479018" "cmake;3.22.1"
 
       - name: Clone llama.cpp
         run: git clone --depth 1 https://github.com/ggml-org/llama.cpp.git
 
-      - name: Configure
+      - name: Configure Android ARM64
         run: |
           export ANDROID_NDK="$ANDROID_HOME/ndk/27.2.12479018"
+
           cmake -S llama.cpp -B build-android \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
