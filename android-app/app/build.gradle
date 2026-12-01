@@ -6,7 +6,7 @@ android {
     ndkVersion '27.2.12479018'
 
     defaultConfig {
-        applicationId 'com.mohaned.ai'
+        applicationId 'com.mohaned.ai.next'
         minSdk 23
         targetSdk 29
         versionCode 1
